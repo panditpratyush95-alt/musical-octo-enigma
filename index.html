@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Podar Jalna Resource Hub</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="navbar">
+    <a class="logo" href="#">
+      <span class="symbol">✳</span>
+      <span><b>PY</b><small>RESOURCE HUB</small></span>
+    </a>
+    <nav>
+      <a href="#resources">Resources</a>
+      <a href="#about">About</a>
+      <button id="adminOpen">Admin</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">LEARN · ORGANISE · GROW</div>
+      <h1>Your learning<br><em>library.</em></h1>
+      <p>Find class notes, worksheets, presentations and study material in one organised place.</p>
+      <a href="#resources" class="primary">Explore resources ↗</a>
+      <div class="hero-note">INDEPENDENTLY MANAGED STUDENT RESOURCE PORTAL</div>
+    </section>
+
+    <section class="resources" id="resources">
+      <div class="eyebrow">THE LIBRARY</div>
+      <h2>Browse resources</h2>
+      <p>Search by title, class, subject or resource type.</p>
+
+      <div class="filters">
+        <input id="search" placeholder="Search resources...">
+        <select id="classFilter">
+          <option value="">All classes</option>
+        </select>
+        <select id="subjectFilter">
+          <option value="">All subjects</option>
+        </select>
+        <select id="typeFilter">
+          <option value="">All types</option>
+          <option>Notes</option>
+          <option>Worksheet</option>
+          <option>Presentation</option>
+          <option>Question Paper</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div id="resourceGrid" class="grid"></div>
+      <div id="empty" class="empty" hidden>No resources found.</div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="eyebrow">ABOUT THIS PROJECT</div>
+      <h2>Knowledge is better<br>when organised.</h2>
+      <p>
+        Podar Jalna Resource Hub is an independently managed student
+        resource portal. It is not an official Podar Education Network
+        website or an endorsed school service.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <b>✳ PY RESOURCE HUB</b>
+    <span>Independent student project · Podar Jalna</span>
+  </footer>
+
+  <dialog id="adminDialog">
+    <button id="closeAdmin" class="close">×</button>
+    <div class="eyebrow">CONTENT MANAGEMENT</div>
+    <h2>Admin dashboard</h2>
+
+    <p>Connect your Supabase project to manage online resources.</p>
+
+    <label>Supabase Project URL</label>
+    <input id="sbUrl" placeholder="https://your-project.supabase.co">
+
+    <label>Supabase Public Anon Key</label>
+    <input id="sbKey" placeholder="Public anon key">
+
+    <button id="connect" class="primary">Connect</button>
+
+    <div id="uploadArea" hidden>
+      <hr>
+      <h3>Upload resource</h3>
+      <form id="uploadForm">
+        <label>Title</label>
+        <input id="rTitle" required>
+
+        <label>Class</label>
+        <select id="rClass" required></select>
+
+        <label>Subject</label>
+        <input id="rSubject" required>
+
+        <label>Resource type</label>
+        <select id="rType">
+          <option>Notes</option>
+          <option>Worksheet</option>
+          <option>Presentation</option>
+          <option>Question Paper</option>
+          <option>Other</option>
+        </select>
+
+        <label>Academic year</label>
+        <input id="rYear">
+
+        <label>Description</label>
+        <input id="rDesc">
+
+        <label>File</label>
+        <input id="rFile" type="file" required>
+
+        <button class="primary" type="submit">Upload</button>
+      </form>
+      <p id="uploadStatus"></p>
+      <h3>Manage resources</h3>
+      <div id="adminList"></div>
+    </div>
+    <p class="small">Do not publish secret API keys or student personal information.</p>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
