@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101c36">
+  <meta name="description" content="Prepare a resource and its metadata for publishing to the GitHub-hosted Jalna Resource Hub.">
+  <title>Add a Resource · Jalna Resource Hub</title>
+  <link rel="icon" href="assets/pylogo.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="admin.js" defer></script>
+</head>
+<body class="admin-page">
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Back to resource hub">
+      <img class="brand-py" src="assets/pylogo.png" alt="PY project mark">
+      <img class="brand-podar" src="assets/podar-logo.webp" alt="Podar logo supplied for this project">
+      <span class="brand-copy"><strong>Jalna Resource Hub</strong><small>Resource publisher</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation"><a class="nav-link" href="index.html">View website</a><a class="nav-cta" href="index.html#resources">Resource library <span aria-hidden="true">↗</span></a></nav>
+  </header>
+
+  <main class="admin-main section-wrap">
+    <div class="admin-intro"><a class="back-link" href="index.html">← Back to resource hub</a><p class="eyebrow">GITHUB RESOURCE PUBLISHER</p><h1>Add a new <span>resource.</span></h1><p>Enter the resource details and choose its file. This tool prepares a ZIP containing the file in the correct class/subject folder and the updated <code>resources.json</code>.</p></div>
+
+    <div class="admin-layout">
+      <section class="form-card">
+        <div class="card-heading"><div class="step-number">01</div><div><h2>Resource details</h2><p>Complete the information visitors will see.</p></div></div>
+        <form id="resource-form">
+          <div class="form-grid">
+            <label class="form-field full"><span>Resource title <b>*</b></span><input id="title" name="title" required maxlength="100" placeholder="e.g. Fractions – Practice Worksheet"></label>
+            <label class="form-field"><span>Class <b>*</b></span><select id="class-name" name="className" required><option value="">Choose class</option><option value="6">Class 6</option><option value="7">Class 7</option><option value="8">Class 8</option></select></label>
+            <label class="form-field"><span>Subject <b>*</b></span><select id="subject" name="subject" required><option value="">Choose subject</option><option>Mathematics</option><option>Science</option><option>Hindi</option><option>SST</option><option>Computer</option><option>English</option></select></label>
+            <label class="form-field"><span>Resource type <b>*</b></span><select id="type" name="type" required><option value="">Choose type</option><option>Notes</option><option>Worksheet</option><option>Question Paper</option><option>Presentation</option><option>Project</option><option>Reference Material</option><option>Other</option></select></label>
+            <label class="form-field"><span>Academic year</span><input id="academic-year" name="academicYear" maxlength="20" placeholder="e.g. 2026–27"></label>
+            <label class="form-field full"><span>Description</span><textarea id="description" name="description" rows="3" maxlength="350" placeholder="Briefly describe what this resource covers..."></textarea></label>
+            <div class="form-field full"><span>Choose file <b>*</b></span><label class="file-drop" for="resource-file"><span class="file-drop-icon">↑</span><strong id="file-label">Choose a file to upload</strong><small>PDF, PPT, DOC, images and other learning files</small><input id="resource-file" name="file" type="file" required></label><p class="field-hint">For the easiest upload through GitHub's website, keep individual files under 25 MB.</p></div>
+          </div>
+          <div id="form-error" class="notice notice-error" role="alert" hidden></div>
+          <button class="primary-button full-button" type="submit">Prepare GitHub upload package <span aria-hidden="true">→</span></button>
+        </form>
+      </section>
+
+      <aside class="steps-card">
+        <div class="card-heading"><div class="step-number muted-step">02</div><div><h2>Publish on GitHub</h2><p>Your repository remains the only storage.</p></div></div>
+        <ol class="publish-steps">
+          <li><span>1</span><div><strong>Prepare package</strong><p>Download a ZIP with the resource and updated resource list.</p></div></li>
+          <li><span>2</span><div><strong>Extract the ZIP</strong><p>Keep the folder structure inside the ZIP unchanged.</p></div></li>
+          <li><span>3</span><div><strong>Upload to your repository</strong><p>Open your GitHub repository, choose <b>Add file → Upload files</b>, and upload the extracted contents at the repository root.</p></div></li>
+          <li><span>4</span><div><strong>Commit changes</strong><p>Commit to the <code>main</code> branch. GitHub Pages will publish the update.</p></div></li>
+        </ol>
+        <div class="security-note"><span class="security-icon">✓</span><p><strong>No GitHub token needed here.</strong> This public page prepares files only. Publishing is controlled by GitHub repository permissions, so no secret credential is stored in the website.</p></div>
+        <label class="import-existing">Already have a local resources.json? <span>Load it here to merge with the current resource list.</span><input id="manifest-import" type="file" accept=".json,application/json"></label>
+        <p id="manifest-status" class="manifest-status">Loading current resource list...</p>
+      </aside>
+    </div>
+    <div id="success-panel" class="success-panel" hidden><div class="success-mark">✓</div><div><h2>Your package is ready</h2><p id="success-message">The new resource and updated resource list have been prepared.</p><a id="download-package" class="primary-button download-link" href="#">Download upload ZIP <span aria-hidden="true">↓</span></a></div></div>
+    <p class="admin-disclaimer">Use this tool only for material you have permission to publish. Do not upload personal student data, private school records, or copyrighted material without permission. This project is independently managed and is not officially endorsed by Podar.</p>
+  </main>
+  <footer class="site-footer"><div class="footer-brand"><img src="assets/pylogo.png" alt="PY project mark"><span>Jalna Resource Hub</span></div><p>Resource publishing tool · GitHub-hosted files</p><a href="index.html">Back to explore</a></footer>
+</body>
+</html>
