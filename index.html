@@ -1,75 +1,49 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101c36">
-  <meta name="description" content="An independently managed resource hub for learning materials, worksheets and school resources.">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10243b">
   <title>Podar Jalna Resource Hub</title>
-  <link rel="icon" href="assets/pylogo.png" type="image/png">
   <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="index.html" aria-label="Podar Jalna Resource Hub home">
-      <img class="brand-py" src="assets/pylogo.png" alt="PY project mark">
-      <img class="brand-podar" src="assets/podar-logo.webp" alt="Podar logo supplied for this project">
-      <span class="brand-copy"><strong>Jalna Resource Hub</strong><small>Learning resources, organised</small></span>
-    </a>
-    <nav class="main-nav" aria-label="Main navigation">
-      <a class="nav-link active" href="index.html">Explore</a>
-      <a class="nav-link" href="#about">About</a>
-      <a class="nav-cta" href="admin.html">Add resource <span aria-hidden="true">↗</span></a>
-    </nav>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="hero-content">
-        <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR LEARNING LIBRARY</p>
-        <h1>Everything you need<br><span>to learn better.</span></h1>
-        <p class="hero-lead">Find notes, worksheets, presentations and study material, arranged by class and subject.</p>
-        <a class="hero-button" href="#resources">Explore resources <span aria-hidden="true">↓</span></a>
-        <p class="independent-note">An independently managed student resource project. Not an official Podar website or an endorsement by Podar.</p>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
-        <div class="art-card art-card-main"><span class="art-icon">▤</span><strong>Study material</strong><small>All in one place</small></div>
-        <div class="art-card art-card-small"><span class="art-check">✓</span><strong>Easy to find</strong></div>
-        <div class="art-pill">CLASS 6 – 8</div>
-      </div>
-    </section>
-
-    <section class="resource-section section-wrap" id="resources">
-      <div class="section-heading">
-        <div><p class="eyebrow">THE RESOURCE LIBRARY</p><h2>Explore resources</h2><p class="section-subtitle">Choose a class, narrow by subject, or search by title.</p></div>
-        <div class="resource-total"><strong id="resource-count">0</strong><span>resources available</span></div>
-      </div>
-
-      <div class="filter-panel">
-        <label class="search-field"><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="Search notes, worksheets, topics..." autocomplete="off"></label>
-        <label class="filter-field"><span>Class</span><select id="class-filter"><option value="all">All classes</option><option value="6">Class 6</option><option value="7">Class 7</option><option value="8">Class 8</option></select></label>
-        <label class="filter-field"><span>Subject</span><select id="subject-filter"><option value="all">All subjects</option></select></label>
-        <label class="filter-field"><span>Type</span><select id="type-filter"><option value="all">All types</option></select></label>
-      </div>
-
-      <div class="library-meta"><p id="results-label">Showing all resources</p><button id="clear-filters" class="text-button" type="button">Clear filters</button></div>
-      <div id="resource-grid" class="resource-grid" aria-live="polite">
-        <div class="loading-state"><span class="loader"></span><p>Loading the resource library...</p></div>
-      </div>
-      <div id="empty-state" class="empty-state" hidden><div class="empty-icon">⌕</div><h3>No resources found</h3><p>Try another search or clear the filters.</p><button class="secondary-button" id="empty-clear" type="button">Clear filters</button></div>
-      <p id="load-error" class="notice notice-error" hidden>Resources could not be loaded. Please refresh the page or check that <code>resources.json</code> exists in the repository.</p>
-    </section>
-
-    <section class="about-section" id="about">
-      <div class="about-inner section-wrap">
-        <div><p class="eyebrow">SIMPLE. USEFUL. ORGANISED.</p><h2>A resource hub<br>built for easy access.</h2></div>
-        <div class="about-copy"><p>This independent project organises learning materials by class, subject and resource type so visitors can find relevant files quickly.</p><p>Only share material you have permission to publish. Do not upload student personal information, private school records, or copyrighted material without permission.</p><a href="admin.html" class="inline-link">How to add a resource <span aria-hidden="true">→</span></a></div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer"><div class="footer-brand"><img src="assets/pylogo.png" alt="PY project mark"><span>Jalna Resource Hub</span></div><p>Independently managed resource project · Not officially affiliated with or endorsed by Podar.</p><a href="admin.html">Resource publisher</a></footer>
-</body>
-</html>
+<header class="site-header">
+  <a class="brand" href="./" aria-label="Podar Jalna Resource Hub home">
+    <img src="assets/pylogo.png" alt="PY logo" class="brand-logo py-logo">
+    <span class="brand-divider"></span>
+    <img src="assets/podar-logo.webp" alt="Podar logo" class="brand-logo podar-logo">
+    <span class="brand-copy"><strong>Jalna Resource Hub</strong><small>Learning resources · Classes 6–8</small></span>
+  </a>
+  <nav><a class="nav-link active" href="./">Resources</a><a class="nav-link" href="admin.html">Add resources <span aria-hidden="true">↗</span></a></nav>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">LEARN · EXPLORE · GROW</span>
+      <h1>Your learning library,<br><em>all in one place.</em></h1>
+      <p>Find classroom resources, revision material, worksheets and creative learning activities by class and subject.</p>
+      <a class="hero-link" href="#library">Explore resources <span>↓</span></a>
+    </div>
+    <div class="hero-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-card"><span>GROW</span><b>your<br>curiosity.</b><small>JALNA · RESOURCE HUB</small></div><span class="spark spark-a">✳</span><span class="spark spark-b">✦</span></div>
+  </section>
+  <section class="library-section" id="library">
+    <div class="section-heading"><div><span class="eyebrow">THE LIBRARY</span><h2>Find your next resource</h2><p>Browse by class, subject or keyword.</p></div><div class="resource-total"><strong id="resource-count">—</strong><span>resources available</span></div></div>
+    <div class="filters">
+      <label class="search-box"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search titles, topics or file names…" autocomplete="off"></label>
+      <label><span class="sr-only">Class</span><select id="class-filter"><option value="">All classes</option><option value="6">Class 6</option><option value="7">Class 7</option><option value="8">Class 8</option></select></label>
+      <label><span class="sr-only">Subject</span><select id="subject-filter"><option value="">All subjects</option><option>English</option><option>Hindi</option><option>Science</option><option>SST</option><option>Art &amp; Craft</option><option>General</option></select></label>
+      <label><span class="sr-only">Resource type</span><select id="type-filter"><option value="">All resource types</option></select></label>
+    </div>
+    <div class="subject-chips" id="subject-chips">
+      <button class="chip selected" data-subject="">All subjects</button><button class="chip" data-subject="English">English</button><button class="chip" data-subject="Hindi">Hindi</button><button class="chip" data-subject="Science">Science</button><button class="chip" data-subject="SST">SST</button><button class="chip" data-subject="Art & Craft">Art &amp; Craft</button>
+    </div>
+    <div class="results-line"><span id="results-label">Loading resources…</span><button id="clear-filters" class="text-button" hidden>Clear filters</button></div>
+    <div class="resource-grid" id="resource-grid" aria-live="polite"></div>
+    <div class="empty-state" id="empty-state" hidden><div class="empty-icon">⌕</div><h3>No resources found</h3><p>Try another keyword or clear your filters.</p></div>
+    <div class="load-error" id="load-error" hidden>Resources could not be loaded. Please refresh the page.</div>
+  </section>
+  <section class="notice"><div class="notice-mark">i</div><p><strong>About this website</strong><br>This is an independently managed resource-sharing website. It is not an official Podar Education Network website and is not endorsed by the school. Please use and share materials responsibly.</p></section>
+</main>
+<footer><span>© <span id="year"></span> Jalna Resource Hub</span><span>Built for learning, shared with care.</span><a href="admin.html">Add a resource ↗</a></footer>
+<script src="app.js"></script>
+</body></html>
